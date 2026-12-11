@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #080808;
+  --bg-charcoal: #151515;
+  --bg-elevated: #202020;
+  --accent-crimson: #e32636;
+  --accent-deep-red: #8f101d;
+  --text-soft-white: #f5f3f0;
+  --text-grey: #a6a6a6;
+  --border-hairline: rgba(245, 243, 240, 0.12);
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-soft-white);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-soft-white);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-crimson);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(227, 38, 54, 0.28);
+  color: #f5f3f0;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-elevated);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-crimson);
+}
+
+/* Soft cinema vignette keeping focus on center stage */
+.cinema-vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 52%,
+    rgba(8, 8, 8, 0.72) 100%
+  );
+}
+
+/* Architectural diagonal portrait mask */
+.portrait-cinema-mask {
+  clip-path: polygon(
+    0% 0%,
+    92% 0%,
+    100% 8%,
+    100% 100%,
+    8% 100%,
+    0% 92%
+  );
+}
+
+/* Crisp crimson underline link */
+.studio-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.studio-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent-crimson);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms var(--ease-cinema);
+}
+.studio-link:hover::after,
+.studio-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+@keyframes pulseDrop {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0.2;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 0.95;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0.2;
+  }
+}
+
+.animate-pulse-drop {
+  animation: pulseDrop 2.3s var(--ease-cinema) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+  .animate-pulse-drop {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build & Next.js outputs
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment variables, keys, and credentials
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*credentials*
+
+# Misc & IDE
+.DS_Store
+.vercel/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <defs>
+    <linearGradient id="noirBg" x1="0" y1="0" x2="600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#151515" />
+      <stop offset="60%" stop-color="#0E0E0E" />
+      <stop offset="100%" stop-color="#080808" />
+    </linearGradient>
+    <radialGradient id="crimsonBacklight" cx="68%" cy="34%" r="52%">
+      <stop offset="0%" stop-color="#E32636" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#8F101D" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#080808" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="portraitSil" x1="300" y1="150" x2="300" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222222" />
+      <stop offset="50%" stop-color="#151515" />
+      <stop offset="100%" stop-color="#0A0A0A" />
+    </linearGradient>
+    <linearGradient id="rimCrimson" x1="180" y1="160" x2="420" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F3F0" stop-opacity="0.45" />
+      <stop offset="52%" stop-color="#E32636" stop-opacity="0.48" />
+      <stop offset="100%" stop-color="#202020" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="720" fill="url(#noirBg)" />
+  <rect width="600" height="720" fill="url(#crimsonBacklight)" />
+
+  <!-- Subtle architectural framing -->
+  <circle cx="300" cy="270" r="206" stroke="#242424" stroke-width="1" />
+  <line x1="60" y1="532" x2="540" y2="532" stroke="#242424" stroke-width="1" />
+
+  <!-- Sculptural portrait silhouette -->
+  <path
+    d="M112 720 L134 510 C140 458 180 426 234 412 L268 402 L300 452 L332 402 L366 412 C420 426 460 458 466 510 L488 720 Z"
+    fill="url(#portraitSil)"
+    stroke="url(#rimCrimson)"
+    stroke-width="1.2"
+  />
+  <path d="M268 348 L268 406 L300 448 L332 406 L332 348 Z" fill="#181818" />
+  <path
+    d="M236 262 C236 198 261 162 300 162 C339 162 364 198 364 262 C364 316 337 364 300 364 C263 364 236 316 236 262 Z"
+    fill="url(#portraitSil)"
+    stroke="url(#rimCrimson)"
+    stroke-width="1.2"
+  />
+  <path
+    d="M237 244 C237 180 269 152 306 152 C347 152 367 186 363 242 C354 208 329 194 298 194 C267 194 247 214 237 244 Z"
+    fill="#282828"
+  />
+</svg>
