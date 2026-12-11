@@ -18,6 +18,11 @@ export interface AchievementItem {
   verificationNote?: string;
 }
 
+export interface EvalloStageDetail {
+  label: string;
+  text: string;
+}
+
 export interface EvalloStage {
   id: string;
   step: string;
@@ -26,6 +31,7 @@ export interface EvalloStage {
   headline: string;
   description: string;
   focusPoints: string[];
+  details: EvalloStageDetail[];
 }
 
 export interface PygxConnection {
@@ -56,10 +62,18 @@ export interface ProjectCase {
   index: string;
   title: string;
   context: string;
+  challengeHeading: string;
+  problemLabel: string;
   problem: string;
+  objectiveHeading: string;
+  objectiveLabel: string;
   objective: string;
-  contribution: string;
-  outcome: string;
+  contributionHeading: string;
+  contributionSteps: string[];
+  contributionDetail: string;
+  outcomeHeading: string;
+  outcomeFlow: string[];
+  outcomeDetail: string;
   motif: "telemetry" | "ecosystem" | "architecture";
 }
 
@@ -222,167 +236,173 @@ export const siteContent = {
     evallo: {
       company: "EVALLO.ai",
       role: "Product Strategist - EVALLO.ai",
-      workflowLabel: "Google Analytics 4 → SQL → Figma → Product Thinking and Design",
-      summary:
-        "Contributed to product strategy, analytics, and understanding user behaviour across a connected workflow.",
+      workflowLabel: "GA4 (Understand Users) → SQL (Extract Insights) → Figma (Translate into Design)",
+      summary: "GA4 · SQL · Figma Product Strategy Workflow",
       disclaimer:
-        "Illustrative conceptual visualisations demonstrating the analytical workflow - no unverified company metrics or business outcomes are claimed.",
+        "Illustrative sample workflow data - no unverified company metrics claimed.",
       stages: [
         {
           id: "analytics",
           step: "01",
           title: "Google Analytics 4",
-          tool: "Analytics & User Behaviour",
-          headline: "Understanding user interaction and drop-off points.",
+          tool: "Understand Users",
+          headline: "Behaviour, engagement & drop-off dashboard.",
           description:
-            "Understand how users interact with a product. Identify engagement patterns, user journeys, events and potential drop-off points.",
-          focusPoints: [
-            "Engagement patterns & event flows",
-            "Traffic and acquisition source segmentation",
-            "User journeys & potential drop-off points",
+            "Analysed user journeys, engagement patterns, and funnel drop-offs.",
+          focusPoints: ["Engagement", "Acquisition", "Drop-Offs"],
+          details: [
+            {
+              label: "What I analysed",
+              text: "User engagement patterns, event interactions, acquisition channels, and step-by-step journeys.",
+            },
+            {
+              label: "What I identified",
+              text: "Mid-flow hesitation and drop-off points where exploratory users stalled before completing key actions.",
+            },
+            {
+              label: "How I used GA4",
+              text: "Examined funnel narrowing and traffic-source splits to isolate where UX friction occurred.",
+            },
           ],
         },
         {
           id: "data",
           step: "02",
           title: "SQL",
-          tool: "Data Analysis",
-          headline: "Retrieving and analysing structured behaviour data.",
+          tool: "Extract Insights",
+          headline: "Raw logs filtered into structured cohorts.",
           description:
-            "Retrieve, filter and analyse relevant data to investigate user behaviour and identify useful patterns.",
-          focusPoints: [
-            "Querying & filtering structured product tables",
-            "Investigating behavioural cohorts & patterns",
-            "Validating observations surfaced in GA4",
+            "Queried and filtered event datasets to validate behavioural signals.",
+          focusPoints: ["Extraction", "Filtering", "Cohorts"],
+          details: [
+            {
+              label: "Data worked with",
+              text: "Underlying product event logs, session stages, acquisition sources, and user cohort tables.",
+            },
+            {
+              label: "Extraction & filtering",
+              text: "Wrote structured SQL queries using SELECT, WHERE, and GROUP BY to isolate exit clusters from raw noise.",
+            },
+            {
+              label: "Workflow support",
+              text: "Validated surface GA4 patterns with clean tabular cohorts to prioritise concrete UX improvements.",
+            },
           ],
         },
         {
           id: "design",
           step: "03",
-          title: "Figma / Product Thinking and Design",
-          tool: "Figma",
-          headline: "Translating analytical insights into interface wireframes.",
+          title: "Figma",
+          tool: "Design Concepts",
+          headline: "Translating insights into clear wireframes.",
           description:
-            "Translate analytical insights into product improvements, user flows and interface wireframes. Use Figma to visualise and communicate possible solutions.",
-          focusPoints: [
-            "Converting analytics insights into user flows",
-            "Designing wireframes & visualising solutions in Figma",
-            "Communicating clear hierarchy and next steps",
+            "Visualised user flows and wireframe concepts from data insights.",
+          focusPoints: ["User Flows", "Wireframes", "Hierarchy"],
+          details: [
+            {
+              label: "Design contribution",
+              text: "Created wireframe explorations and streamlined step-by-step user flows inside Figma.",
+            },
+            {
+              label: "Insights to design decisions",
+              text: "Separated competing actions into a clear visual hierarchy and focused primary CTA to address observed drop-off friction (conceptual exploration, not claimed as shipped production metrics).",
+            },
           ],
         },
       ] as EvalloStage[],
       loopSummary:
-        "Each stage informs the next: Google Analytics 4 reveals where users hesitate, SQL investigates why in structured data, and Figma turns those insights into clear interface solutions.",
+        "GA4 → SQL → Figma connected product strategy loop.",
     },
     pureIndia: {
       company: "PURE India",
       role: "Consulting Project - PURE Youth Global Exchange (PYGX)",
-      summary:
-        "Contributed to work related to the PURE Youth Global Exchange (PYGX) programme, structuring operational coordination across its full stakeholder ecosystem.",
+      summary: "PYGX 6-Stakeholder Coordination Network",
       bullets: [
-        "Understanding the programme structure.",
-        "Identifying operational challenges.",
-        "Developing a programme management and operational framework.",
-        "Working on stakeholder-related considerations.",
+        "Research & discovery",
+        "Stakeholder mapping",
+        "Issue-tree structuring",
+        "Operational analysis",
       ],
       stakeholders: [
         {
           id: "students",
           label: "Students",
-          role: "Exchange Participants",
+          role: "Career awareness & milestones",
           description:
-            "Core exchange participants whose readiness, onboarding, guidance, and milestone transitions sit at the centre of the PYGX experience.",
-          programmeInteractions: [
-            "Navigate school-coordinated preparation and programme milestones.",
-            "Receive structured guidance from mentors while staying connected with home and host families.",
-          ],
+            "Core exchange participants navigating onboarding readiness, mentorship guidance, and milestone transitions.",
+          programmeInteractions: [],
           connections: [
             { targetId: "schools", flowLabel: "Academic coordination" },
-            { targetId: "families", flowLabel: "Readiness & home support" },
-            { targetId: "mentors", flowLabel: "Structured guidance" },
-            { targetId: "organisation", flowLabel: "Programme onboarding" },
+            { targetId: "families", flowLabel: "Home support" },
+            { targetId: "mentors", flowLabel: "Guidance" },
+            { targetId: "organisation", flowLabel: "Onboarding" },
           ],
         },
         {
           id: "schools",
           label: "Schools",
-          role: "Institutional Partners",
+          role: "Access & coordination",
           description:
-            "Educational institutions coordinating academic alignment, student participation, and recurring communication across the exchange timeline.",
-          programmeInteractions: [
-            "Align student participation schedules with institutional calendars.",
-            "Coordinate programme touchpoints directly with PURE India and family expectations.",
-          ],
+            "Institutional partners aligning student selection, academic calendars, and recurring programme delivery.",
+          programmeInteractions: [],
           connections: [
-            { targetId: "students", flowLabel: "Participant selection & calendars" },
-            { targetId: "families", flowLabel: "Guardian communication" },
-            { targetId: "organisation", flowLabel: "Operational framework alignment" },
+            { targetId: "students", flowLabel: "Selection & calendars" },
+            { targetId: "families", flowLabel: "Guardian updates" },
+            { targetId: "organisation", flowLabel: "Programme delivery" },
           ],
         },
         {
           id: "families",
           label: "Families",
-          role: "Host & Home Support",
+          role: "Trust & decision support",
           description:
-            "Home and host support networks requiring clear expectations, transparent programme milestones, and reliable trust checkpoints.",
-          programmeInteractions: [
-            "Support student readiness before and during exchange phases.",
-            "Stay informed through structured communication routed with schools and PURE India.",
-          ],
+            "Home and host support networks aligned through clear expectations, briefings, and safety checkpoints.",
+          programmeInteractions: [],
           connections: [
-            { targetId: "students", flowLabel: "Participant readiness & care" },
-            { targetId: "schools", flowLabel: "Calendar & briefing alignment" },
-            { targetId: "organisation", flowLabel: "Clear milestone communication" },
+            { targetId: "students", flowLabel: "Readiness & care" },
+            { targetId: "schools", flowLabel: "Briefing alignment" },
+            { targetId: "organisation", flowLabel: "Milestone clarity" },
           ],
         },
         {
           id: "mentors",
           label: "Mentors",
-          role: "Programme Guidance",
+          role: "Industry exposure & guidance",
           description:
-            "Guided advisors supporting participant growth through defined checkpoints embedded inside the programme management framework.",
-          programmeInteractions: [
-            "Deliver consistent mentorship checkpoints across the exchange cycle.",
-            "Coordinate guidance priorities with the PURE India core operational team.",
-          ],
+            "Advisors providing practical insights and structured checkpoints across the exchange cycle.",
+          programmeInteractions: [],
           connections: [
-            { targetId: "students", flowLabel: "Ongoing mentorship checkpoints" },
-            { targetId: "organisation", flowLabel: "Framework feedback loop" },
-            { targetId: "corporate", flowLabel: "Perspective & advisory alignment" },
+            { targetId: "students", flowLabel: "Mentorship" },
+            { targetId: "organisation", flowLabel: "Feedback loop" },
+            { targetId: "corporate", flowLabel: "Advisory alignment" },
           ],
         },
         {
           id: "organisation",
           label: "Organisation",
-          role: "PURE India Core Team",
+          role: "Coordination & execution",
           description:
-            "Central coordinating body establishing a repeatable programme management and operational framework across every stakeholder group.",
-          programmeInteractions: [
-            "Connects internal programme execution with schools, families, mentors, and students.",
-            "Structures reporting and coordination touchpoints for external partners.",
-          ],
+            "PURE India core team establishing a repeatable operational framework uniting every stakeholder group.",
+          programmeInteractions: [],
           connections: [
-            { targetId: "students", flowLabel: "Core programme operations" },
+            { targetId: "students", flowLabel: "Core operations" },
             { targetId: "schools", flowLabel: "Partner framework" },
-            { targetId: "families", flowLabel: "Support & clarity checkpoints" },
+            { targetId: "families", flowLabel: "Support checkpoints" },
             { targetId: "mentors", flowLabel: "Guidance structure" },
-            { targetId: "corporate", flowLabel: "Structured reporting & alignment" },
+            { targetId: "corporate", flowLabel: "Reporting" },
           ],
         },
         {
           id: "corporate",
           label: "Corporate stakeholders",
-          role: "External Partners",
+          role: "CSR support & governance",
           description:
-            "External partners supporting programme continuity, expecting structured reporting, clear governance, and defined collaborative touchpoints.",
-          programmeInteractions: [
-            "Interface with the PURE India core team around structured programme reporting.",
-            "Reinforce broader stakeholder visibility alongside mentors and institutional partners.",
-          ],
+            "External partners supporting continuity through structured governance, reporting, and advisory visibility.",
+          programmeInteractions: [],
           connections: [
-            { targetId: "organisation", flowLabel: "Governance & reporting alignment" },
-            { targetId: "mentors", flowLabel: "Advisory & ecosystem visibility" },
-            { targetId: "schools", flowLabel: "Institutional outreach" },
+            { targetId: "organisation", flowLabel: "Governance & reporting" },
+            { targetId: "mentors", flowLabel: "Advisory visibility" },
+            { targetId: "schools", flowLabel: "Outreach" },
           ],
         },
       ] as PygxStakeholder[],
@@ -391,53 +411,73 @@ export const siteContent = {
 
   projects: {
     eyebrow: "Projects",
-    headline: "Problem, structure, and contribution.",
-    subline:
-      "Case breakdowns designed for clarity and easy expansion as future work is added.",
+    headline: "Visual case breakdowns.",
+    subline: "Explore each project visually or expand View More for full case details.",
     items: [
       {
-        id: "proj-evallo",
-        index: "01",
-        title: "EVALLO.ai Product Behaviour & Flow Strategy",
-        context: "Product Strategy · Analytics & Wireframing",
-        problem:
-          "Understanding where users drop off or lose momentum requires linking surface behaviour with underlying product data.",
-        objective:
-          "Map user behaviour patterns, validate root causes in underlying tables, and propose clearer interface improvements.",
-        contribution:
-          "Analysed user journeys in Google Analytics 4, retrieved and analysed supporting data via SQL, and translated findings into product design concepts in Figma.",
-        outcome:
-          "Verified quantitative business metrics are intentionally omitted - outcome details will be added once confirmed.",
-        motif: "telemetry",
-      },
-      {
         id: "proj-pygx",
-        index: "02",
+        index: "01",
         title: "PURE Youth Global Exchange (PYGX) Framework",
-        context: "PURE India · Operations & Stakeholder Consulting",
+        context: "PURE India · Operations Consulting",
+        challengeHeading: "Operational Challenge",
+        problemLabel: "6-Stakeholder Complexity",
         problem:
-          "Coordinating an exchange programme across students, schools, families, mentors, the organisation, and corporate stakeholders creates operational complexity.",
+          "Coordinating an international youth exchange across students, schools, families, mentors, internal operations, and corporate partners created fragmented touchpoints and operational bottlenecks.",
+        objectiveHeading: "Unified Objective",
+        objectiveLabel: "Unified PYGX Framework",
         objective:
-          "Establish a cohesive programme management and operational framework tailored to PYGX.",
-        contribution:
-          "Studied the existing programme structure, surfaced operational challenges, developed a structured management framework, and mapped stakeholder considerations.",
-        outcome:
-          "Implementation metrics are intentionally omitted - verified outcome details to be added when confirmed.",
+          "Establish a cohesive programme-management and operational framework aligning every stakeholder lifecycle.",
+        contributionHeading: "My Contribution",
+        contributionSteps: [
+          "Research & discovery",
+          "Stakeholder mapping",
+          "Issue-tree development",
+          "Operational analysis",
+        ],
+        contributionDetail:
+          "Studied the end-to-end PYGX programme structure, identified operational bottlenecks via structured issue-tree mapping, mapped all six stakeholder touchpoints, and built a repeatable management framework.",
+        outcomeHeading: "Framework Deliverable",
+        outcomeFlow: [
+          "Research",
+          "Problem Structuring",
+          "Stakeholder Mapping",
+          "Strategic Recommendations",
+        ],
+        outcomeDetail:
+          "Delivered a complete operational management framework and stakeholder coordination blueprint ready for programme rollout. Verified quantitative impact numbers are intentionally omitted until confirmed.",
         motif: "ecosystem",
       },
       {
         id: "proj-cases",
-        index: "03",
+        index: "02",
         title: "National Case Competition Frameworks",
         context: "Strategy & Problem Solving · 8+ National Finals",
+        challengeHeading: "Market & Data Challenge",
+        problemLabel: "Ambiguous Market Clues",
         problem:
-          "National business cases require turning incomplete market and operational clues into a defensible strategy under tight time limits.",
+          "National business cases require turning incomplete operational, pricing, and market data into a defensible strategy under tight time limits.",
+        objectiveHeading: "Strategic Objective",
+        objectiveLabel: "Jury-Ready Strategy",
         objective:
-          "Deliver structured problem breakdowns, sound analytical reasoning, and clear recommendations before national juries.",
-        contribution:
-          "Led problem structuring, strategic synthesis, and competitive presentation across multiple B-school and engineering arenas.",
-        outcome:
-          "Top 5 among 3,200 at IIM Bangalore, 3rd Position at FLAME University Pune, Top 10 among 7,000+ teams at BITS Goa, and National Finalist at IIM Indore.",
+          "Deliver structured problem breakdowns, clear analytical logic, and actionable recommendations before national juries.",
+        contributionHeading: "Analytical Approach",
+        contributionSteps: [
+          "Problem structuring",
+          "Root-cause analysis",
+          "Strategy synthesis",
+          "Jury presentation",
+        ],
+        contributionDetail:
+          "Led root-cause issue framing, quantitative logic structuring, competitive benchmarking, and executive deck presentation across top national B-school and engineering arenas.",
+        outcomeHeading: "Final Strategy & Outcomes",
+        outcomeFlow: [
+          "IIM Bangalore · Top 5 / 3,200",
+          "FLAME · 3rd Place",
+          "BITS Goa · Top 10 / 7,000+",
+          "IIM Indore · Finalist",
+        ],
+        outcomeDetail:
+          "Placed Top 5 among 3,200 participants at IIM Bangalore, 3rd Position at FLAME University Pune, Top 10 among 7,000+ teams at BITS Goa, and National Finalist at IIM Indore.",
         motif: "architecture",
       },
     ] as ProjectCase[],
@@ -490,8 +530,8 @@ export const siteContent = {
     subline:
       "Connect directly via email or LinkedIn below.",
     email: {
-      label: "Email",
-      value: "prakharpandey510@gmail.com",
+      label: "Direct",
+      value: "Email",
       href: "mailto:prakharpandey510@gmail.com",
     },
     linkedin: {

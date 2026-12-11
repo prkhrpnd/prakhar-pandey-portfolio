@@ -2,8 +2,26 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  GraduationCap,
+  School,
+  Users,
+  Compass,
+  Building2,
+  Briefcase,
+} from "lucide-react";
 import { siteContent } from "@/data/content";
+
+const STAKEHOLDER_ICONS: Record<string, typeof GraduationCap> = {
+  students: GraduationCap,
+  schools: School,
+  families: Users,
+  mentors: Compass,
+  organisation: Building2,
+  corporate: Briefcase,
+};
 
 const CENTER = { x: 300, y: 190 };
 
@@ -52,6 +70,7 @@ export default function PureIndiaEcosystem() {
   const prefersReducedMotion = useReducedMotion();
 
   const [activeId, setActiveId] = useState<string>("students");
+  const [detailsOpen, setDetailsOpen] = useState<boolean>(false);
 
   const activeNode = useMemo(
     () => pure.stakeholders.find((s) => s.id === activeId) ?? pure.stakeholders[0],
@@ -67,21 +86,18 @@ export default function PureIndiaEcosystem() {
 
   return (
     <article aria-label="PURE India PYGX Consulting" className="pt-8">
-      <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-crimson">
+          <span className="font-mono text-xs uppercase tracking-[0.24em] text-crimson">
             02 · {pure.role}
           </span>
-          <h3 className="mt-3 font-display text-4xl font-bold tracking-[-0.025em] text-soft-white sm:text-5xl">
+          <h3 className="mt-2 font-display text-4xl font-bold tracking-[-0.025em] text-soft-white sm:text-5xl">
             {pure.company}
           </h3>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-grey sm:text-lg">
-            {pure.summary}
-          </p>
         </div>
 
-        <p className="max-w-xs font-mono text-[11px] uppercase tracking-[0.18em] text-muted-grey">
-          Interactive Network · Select any stakeholder to rewire active programme flows
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-grey">
+          Click any stakeholder node
         </p>
       </div>
 
@@ -398,95 +414,121 @@ export default function PureIndiaEcosystem() {
           </div>
         </div>
 
-        {/* Right: Structured Stakeholder Context & Live Relationship Flows */}
+        {/* Right: Minimal Visual Stakeholder Overview + Click-to-Reveal Details */}
         <div className="lg:col-span-5">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeNode.id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.28 }}
-              className="border-l-2 border-crimson pl-6"
-            >
-              <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-crimson">
-                {activeNode.role}
-              </span>
-              <h4 className="mt-2 font-display text-2xl font-bold text-soft-white sm:text-3xl">
-                {activeNode.label}
-              </h4>
-              <p className="mt-3 text-sm leading-relaxed text-muted-grey sm:text-base">
-                {activeNode.description}
-              </p>
+          {/* Compact 6-Stakeholder Icon Grid (Visual First) */}
+          <div className="mb-6 grid grid-cols-2 gap-3 border-b border-hairline/70 pb-6 sm:grid-cols-3 lg:grid-cols-2">
+            {pure.stakeholders.map((st) => {
+              const Icon = STAKEHOLDER_ICONS[st.id] ?? Users;
+              const selected = st.id === activeNode.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => setActiveId(st.id)}
+                  aria-pressed={selected}
+                  className={`flex items-start gap-2.5 border-l-2 pl-3 py-1 text-left transition-colors ${
+                    selected
+                      ? "border-crimson text-soft-white"
+                      : "border-transparent text-muted-grey hover:text-soft-white"
+                  }`}
+                >
+                  <Icon
+                    className={`mt-0.5 h-4 w-4 shrink-0 ${
+                      selected ? "text-crimson" : "text-muted-grey"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <div className="text-[15px] font-semibold sm:text-base">{st.label}</div>
+                    <div className="font-mono text-[13px] text-muted-grey sm:text-sm">
+                      {st.role}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
 
-              {/* Connected Stakeholder Relationships (Interactive Traverse) */}
-              <div className="mt-6">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-grey">
-                  Active Relationships ({activeNode.connections.length})
+          {/* Active Node Summary + Click-to-Explore Flows & Explanation */}
+          <div className="border-l-2 border-crimson pl-5">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-crimson sm:text-[13px]">
+                  Selected Stakeholder
                 </span>
-                <div className="mt-3 space-y-2.5">
-                  {activeNode.connections.map((conn) => {
-                    const target = pure.stakeholders.find(
-                      (s) => s.id === conn.targetId
-                    );
-                    if (!target) return null;
-                    return (
-                      <button
-                        key={conn.targetId}
-                        type="button"
-                        onClick={() => setActiveId(target.id)}
-                        className="group flex w-full items-center justify-between border-b border-hairline/70 py-2 text-left transition-colors hover:border-crimson/70"
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span className="h-1.5 w-1.5 rounded-full bg-crimson" />
-                          <span className="text-xs font-semibold text-soft-white group-hover:text-crimson">
-                            {target.label}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-[10px] tracking-[0.06em] text-muted-grey">
-                            {conn.flowLabel}
-                          </span>
-                          <ArrowRight className="h-3 w-3 text-muted-grey transition-transform group-hover:translate-x-0.5 group-hover:text-crimson" />
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
+                <h4 className="mt-1 font-display text-2xl font-bold text-soft-white">
+                  {activeNode.label}
+                </h4>
               </div>
 
-              {/* Programme Interactions */}
-              <div className="mt-6">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-grey">
-                  Programme Interactions
-                </span>
-                <ul className="mt-2.5 space-y-2">
-                  {activeNode.programmeInteractions.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-xs leading-relaxed text-soft-white/85 sm:text-sm"
-                    >
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-crimson" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              <button
+                type="button"
+                onClick={() => setDetailsOpen((o) => !o)}
+                aria-expanded={detailsOpen}
+                className="inline-flex min-h-[38px] items-center gap-1.5 border-b border-crimson/70 pb-0.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-soft-white transition-colors hover:text-crimson sm:text-[13px]"
+              >
+                <span>{detailsOpen ? "Hide Details" : "Explore Stakeholders"}</span>
+                <ChevronDown
+                  className={`h-4 w-4 text-crimson transition-transform duration-300 ${
+                    detailsOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
 
-          {/* Concise Programme Scope Summary */}
-          <div className="mt-9 border-t border-hairline/80 pt-5">
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-grey">
-              Consulting Scope
-            </span>
-            <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {pure.bullets.map((b) => (
-                <li key={b} className="text-xs leading-relaxed text-muted-grey">
-                  {b}
-                </li>
-              ))}
-            </ul>
+            {/* Compact Flow Node Badges */}
+            <div className="mt-4 flex flex-wrap gap-3">
+              {activeNode.connections.map((conn) => {
+                const target = pure.stakeholders.find((s) => s.id === conn.targetId);
+                if (!target) return null;
+                return (
+                  <button
+                    key={conn.targetId}
+                    type="button"
+                    onClick={() => setActiveId(target.id)}
+                    className="inline-flex items-center gap-1.5 border-b border-hairline pb-0.5 font-mono text-xs uppercase tracking-[0.12em] text-soft-white/90 transition-colors hover:border-crimson hover:text-crimson sm:text-[13px]"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
+                    <span>{target.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Expandable Stakeholder Context (Hidden by default until clicked) */}
+            <AnimatePresence initial={false}>
+              {detailsOpen && (
+                <motion.div
+                  key={`detail-${activeNode.id}`}
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="overflow-hidden"
+                >
+                  <p className="mt-4 text-[15px] leading-relaxed text-soft-white/90 sm:text-base">
+                    {activeNode.description}
+                  </p>
+                  <div className="mt-3 space-y-2 border-t border-hairline/60 pt-3">
+                    {activeNode.connections.map((conn) => {
+                      const target = pure.stakeholders.find((s) => s.id === conn.targetId);
+                      if (!target) return null;
+                      return (
+                        <div
+                          key={conn.targetId}
+                          className="flex justify-between font-mono text-xs text-muted-grey sm:text-sm"
+                        >
+                          <span className="text-soft-white/90">{target.label}</span>
+                          <span>{conn.flowLabel}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </div>

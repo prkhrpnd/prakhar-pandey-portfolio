@@ -56,9 +56,11 @@ export function ContactSection() {
             {email.href ? (
               <a
                 href={email.href}
-                className="studio-link inline-flex min-h-[44px] items-center break-all font-display text-xl font-semibold text-soft-white"
+                aria-label="Send email to Prakhar Pandey"
+                className="studio-link inline-flex min-h-[44px] items-center gap-2 font-display text-xl font-semibold text-soft-white"
               >
-                {email.value}
+                <span>{email.value}</span>
+                <ArrowUpRight className="h-4 w-4 text-crimson" aria-hidden="true" />
               </a>
             ) : (
               <p className="font-display text-lg font-medium text-soft-white/90">
