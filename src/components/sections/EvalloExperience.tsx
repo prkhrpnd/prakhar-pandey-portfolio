@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
-  useInView,
   useScroll,
   useTransform,
 } from "framer-motion";
@@ -16,6 +15,7 @@ import {
   Database,
   Layout,
   ChevronDown,
+  ChevronUp,
   Check,
   Play,
 } from "lucide-react";
@@ -140,10 +140,6 @@ export default function EvalloExperience() {
   const sqlRef = useRef<HTMLDivElement>(null);
   const figmaRef = useRef<HTMLDivElement>(null);
 
-  const ga4InView = useInView(ga4Ref, { once: true, amount: 0.2 });
-  const sqlInView = useInView(sqlRef, { once: true, amount: 0.2 });
-  const figmaInView = useInView(figmaRef, { once: true, amount: 0.2 });
-
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
@@ -151,6 +147,7 @@ export default function EvalloExperience() {
 
   const pipelineScale = useTransform(scrollYProgress, [0.06, 0.78], [0.12, 1]);
 
+  const [cardExpanded, setCardExpanded] = useState<boolean>(false);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [ga4View, setGa4View] = useState<"dashboard" | "curve">("dashboard");
   const [activeGa4Stage, setActiveGa4Stage] = useState<number>(2);
@@ -174,15 +171,15 @@ export default function EvalloExperience() {
   return (
     <article
       ref={sectionRef}
-      aria-label={evallo.role}
-      className="mb-28 sm:mb-36"
+      aria-label={`${evallo.company} - ${evallo.role}`}
+      className="mb-28 border-b border-hairline/70 pb-20 sm:mb-36 sm:pb-24"
     >
       {/* Minimal Visual Chapter Header */}
-      <div className="mb-14">
+      <div className="mb-12">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-crimson">
-              01 · {evallo.role}
+              Internship · {evallo.role}
             </span>
             <h3 className="mt-2 font-display text-4xl font-bold tracking-[-0.025em] text-soft-white sm:text-5xl lg:text-6xl">
               {evallo.company}
@@ -215,6 +212,199 @@ export default function EvalloExperience() {
           />
         </div>
       </div>
+
+      {/* Initial Concise Card View (Preserves Detailed Stages Inside Learn More) */}
+      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <div className="border-l-2 border-crimson pl-5">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-crimson">
+              Role
+            </span>
+            <p className="mt-1 font-display text-2xl font-bold text-soft-white sm:text-3xl">
+              {evallo.role}
+            </p>
+            <p className="mt-2.5 text-sm leading-relaxed text-muted-grey sm:text-[15px]">
+              {evallo.shortSummary}
+            </p>
+          </div>
+
+          <div className="mt-7 grid grid-cols-2 gap-x-4 gap-y-3 border-y border-hairline/60 py-4">
+            <div className="flex items-center gap-2.5">
+              <BarChart3 className="h-4 w-4 shrink-0 text-crimson" aria-hidden="true" />
+              <span className="font-mono text-xs font-medium text-soft-white/90 sm:text-[13px]">
+                <span className="text-crimson">01.</span> GA4 Analytics
+              </span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Database className="h-4 w-4 shrink-0 text-crimson" aria-hidden="true" />
+              <span className="font-mono text-xs font-medium text-soft-white/90 sm:text-[13px]">
+                <span className="text-crimson">02.</span> SQL Extraction
+              </span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <Layout className="h-4 w-4 shrink-0 text-crimson" aria-hidden="true" />
+              <span className="font-mono text-xs font-medium text-soft-white/90 sm:text-[13px]">
+                <span className="text-crimson">03.</span> Figma Concepts
+              </span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <ArrowRight className="h-4 w-4 shrink-0 text-crimson" aria-hidden="true" />
+              <span className="font-mono text-xs font-medium text-soft-white/90 sm:text-[13px]">
+                <span className="text-crimson">04.</span> UX Strategy
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-7">
+            <button
+              type="button"
+              onClick={() => setCardExpanded((prev) => !prev)}
+              aria-expanded={cardExpanded}
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-crimson sm:text-[13px] ${
+                cardExpanded
+                  ? "border border-crimson bg-crimson/15 text-soft-white"
+                  : "bg-crimson text-soft-white hover:bg-deep-red"
+              }`}
+            >
+              <span>{cardExpanded ? "Show Less" : "Learn More"}</span>
+              {cardExpanded ? (
+                <ChevronUp className="h-4 w-4 text-crimson" aria-hidden="true" />
+              ) : (
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Visual Product Strategy Loop Diagram */}
+        <div className="border-l border-hairline/70 pl-0 lg:col-span-7 lg:pl-8">
+          <div className="bg-[#0B0B0B]/70 p-4 sm:p-5">
+            <div className="mb-3 flex items-center justify-between font-mono text-xs uppercase tracking-[0.14em]">
+              <span className="text-muted-grey">Data-to-Design Strategy Workflow</span>
+              <span className="text-crimson">GA4 → SQL → Figma</span>
+            </div>
+
+            <svg
+              viewBox="0 0 420 154"
+              className="h-auto w-full overflow-visible"
+              role="img"
+              aria-label="Product strategy loop connecting Google Analytics 4 user behaviour analysis, SQL query extraction, and Figma interface design"
+            >
+              <defs>
+                <radialGradient id="evallo-core-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor="#E32636" stopOpacity="0.32" />
+                  <stop offset="100%" stopColor="#E32636" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
+              <circle cx="210" cy="78" r="56" fill="url(#evallo-core-glow)" />
+
+              <line x1="68" y1="64" x2="210" y2="64" stroke="#E32636" strokeWidth="1.6" />
+              <line x1="210" y1="64" x2="352" y2="64" stroke="#E32636" strokeWidth="1.6" />
+              <path
+                d="M 352 64 C 352 126, 68 126, 68 64"
+                fill="none"
+                stroke="#333333"
+                strokeDasharray="4 4"
+                strokeWidth="1.4"
+              />
+
+              <circle cx="68" cy="64" r="7" fill="#F5F3F0" stroke="#E32636" strokeWidth="2" />
+              <text
+                x="68"
+                y="42"
+                textAnchor="middle"
+                fill="#F5F3F0"
+                fontSize="12"
+                fontWeight="600"
+                fontFamily="var(--font-inter), system-ui, sans-serif"
+              >
+                GA4
+              </text>
+              <text
+                x="68"
+                y="92"
+                textAnchor="middle"
+                fill="#A6A6A6"
+                fontSize="10.5"
+                fontFamily="var(--font-inter), system-ui, sans-serif"
+              >
+                Understand Users
+              </text>
+
+              <circle cx="210" cy="64" r="8" fill="#E32636" />
+              <text
+                x="210"
+                y="42"
+                textAnchor="middle"
+                fill="#F5F3F0"
+                fontSize="12"
+                fontWeight="600"
+                fontFamily="var(--font-inter), system-ui, sans-serif"
+              >
+                SQL
+              </text>
+              <text
+                x="210"
+                y="92"
+                textAnchor="middle"
+                fill="#A6A6A6"
+                fontSize="10.5"
+                fontFamily="var(--font-inter), system-ui, sans-serif"
+              >
+                Extract Insights
+              </text>
+
+              <circle cx="352" cy="64" r="7" fill="#F5F3F0" stroke="#E32636" strokeWidth="2" />
+              <text
+                x="352"
+                y="42"
+                textAnchor="middle"
+                fill="#F5F3F0"
+                fontSize="12"
+                fontWeight="600"
+                fontFamily="var(--font-inter), system-ui, sans-serif"
+              >
+                Figma
+              </text>
+              <text
+                x="352"
+                y="92"
+                textAnchor="middle"
+                fill="#A6A6A6"
+                fontSize="10.5"
+                fontFamily="var(--font-inter), system-ui, sans-serif"
+              >
+                Design Concepts
+              </text>
+
+              <text
+                x="210"
+                y="132"
+                textAnchor="middle"
+                fill="#E32636"
+                fontSize="10.5"
+                fontWeight="600"
+                fontFamily="var(--font-inter), system-ui, sans-serif"
+              >
+                Continuous Product Strategy Loop
+              </text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      {/* Existing Detailed Stages Preserved Inside Learn More */}
+      <AnimatePresence initial={false}>
+        {cardExpanded && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="mt-12 border-t border-crimson/45 pt-12">
 
       {/* STAGE 1: GA4 Visual Dashboard */}
       <div ref={ga4Ref} className="border-b border-hairline/70 pb-16 lg:pb-24">
@@ -357,7 +547,7 @@ export default function EvalloExperience() {
                             )}
                             <motion.div
                               initial={{ scaleY: 0 }}
-                              animate={ga4InView ? { scaleY: 1 } : { scaleY: 0 }}
+                              animate={{ scaleY: 1 }}
                               transition={{ duration: 0.65, delay: idx * 0.08 }}
                               style={{
                                 height: `${bar.heightPct}%`,
@@ -435,7 +625,7 @@ export default function EvalloExperience() {
                             <div className="flex h-6 w-full items-center justify-center bg-[#121212]/90 px-1">
                               <motion.div
                                 initial={{ scaleX: 0 }}
-                                animate={ga4InView ? { scaleX: 1 } : { scaleX: 0 }}
+                                animate={{ scaleX: 1 }}
                                 transition={{ duration: 0.7, delay: 0.1 * i }}
                                 style={{
                                   width: `${f.widthPct}%`,
@@ -793,7 +983,7 @@ export default function EvalloExperience() {
                           <div className="h-3 w-full bg-[#181818]">
                             <motion.div
                               initial={{ scaleX: 0 }}
-                              animate={sqlInView ? { scaleX: 1 } : { scaleX: 1 }}
+                              animate={{ scaleX: 1 }}
                               transition={{ duration: 0.55, delay: idx * 0.08 }}
                               style={{
                                 width: `${res.sharePct}%`,
@@ -914,7 +1104,7 @@ export default function EvalloExperience() {
 
         <motion.div
           initial={{ opacity: 0 }}
-          animate={figmaInView ? { opacity: 1 } : { opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.45 }}
         >
           <AnimatePresence mode="wait">
@@ -1181,6 +1371,21 @@ export default function EvalloExperience() {
           onToggle={() => toggleStage(stageFigma.id)}
         />
       </div>
+
+              <div className="mt-10">
+                <button
+                  type="button"
+                  onClick={() => setCardExpanded(false)}
+                  className="inline-flex min-h-[40px] items-center gap-2 border-b border-crimson/70 pb-1 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-soft-white transition-colors hover:text-crimson focus-visible:outline focus-visible:outline-2 focus-visible:outline-crimson"
+                >
+                  <ChevronUp className="h-4 w-4 text-crimson" aria-hidden="true" />
+                  <span>Close Details</span>
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </article>
   );
 }

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Download, Mail, Linkedin, ArrowUpRight } from "lucide-react";
+import { Mail, Linkedin, ArrowUpRight } from "lucide-react";
 import { siteContent } from "@/data/content";
 
 export function ContactSection() {
@@ -47,7 +47,7 @@ export function ContactSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 pt-4 md:grid-cols-3 md:gap-12">
+        <div className="grid grid-cols-1 gap-10 pt-4 md:grid-cols-2 md:gap-12">
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-crimson">
               <Mail className="h-4 w-4" aria-hidden="true" />
@@ -88,27 +88,6 @@ export function ContactSection() {
             ) : (
               <p className="font-display text-lg font-medium text-soft-white/90">
                 {linkedin.value}
-              </p>
-            )}
-          </div>
-
-          <div className="space-y-3">
-            <div className="text-xs font-semibold uppercase tracking-[0.18em] text-crimson">
-              Resume
-            </div>
-            <div>
-              <a
-                href={siteContent.resume.href}
-                download={siteContent.resume.downloadName}
-                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-crimson px-7 py-3 font-body text-sm font-medium text-soft-white shadow-[0_10px_28px_rgba(227,38,54,0.28)] transition-all hover:bg-deep-red"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>{siteContent.resume.label} (PDF)</span>
-              </a>
-            </div>
-            {siteContent.resume.statusNote && (
-              <p className="text-xs text-muted-grey">
-                {siteContent.resume.statusNote}
               </p>
             )}
           </div>

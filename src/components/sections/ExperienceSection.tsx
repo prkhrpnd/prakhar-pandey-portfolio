@@ -1,6 +1,7 @@
 "use client";
 
 import { siteContent } from "@/data/content";
+import InterviewBuddyExperience from "./InterviewBuddyExperience";
 import EvalloExperience from "./EvalloExperience";
 import PureIndiaEcosystem from "./PureIndiaEcosystem";
 
@@ -25,7 +26,10 @@ export default function ExperienceSection() {
           </h2>
         </div>
 
-        {/* CHAPTER A: EVALLO.ai - Multi-Stage Visual Storytelling & Data Workflow */}
+        {/* CHAPTER A: InterviewBuddy - Product & Growth Intern */}
+        <InterviewBuddyExperience />
+
+        {/* CHAPTER B: EVALLO.ai - Multi-Stage Visual Storytelling & Data Workflow */}
         <EvalloExperience />
 
         {/* CHAPTER B: PURE India - Dynamic PYGX Stakeholder Ecosystem */}

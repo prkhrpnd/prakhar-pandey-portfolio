@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Download } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { siteContent } from "@/data/content";
 
 export function Navigation() {
@@ -90,15 +90,6 @@ export function Navigation() {
                 </button>
               );
             })}
-
-            <a
-              href={siteContent.resume.href}
-              download={siteContent.resume.downloadName}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-soft-white/[0.06] px-5 py-1.5 font-body text-xs font-medium uppercase tracking-[0.12em] text-soft-white backdrop-blur-md transition-colors hover:bg-crimson"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Resume</span>
-            </a>
           </div>
 
           <button
@@ -144,16 +135,6 @@ export function Navigation() {
                 );
               })}
             </div>
-
-            <a
-              href={siteContent.resume.href}
-              download={siteContent.resume.downloadName}
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-crimson font-body text-sm font-medium uppercase tracking-[0.14em] text-soft-white"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span>{siteContent.resume.label}</span>
-            </a>
           </motion.div>
         )}
       </AnimatePresence>

@@ -23,6 +23,23 @@ export interface EvalloStageDetail {
   text: string;
 }
 
+export interface InterviewBuddySection {
+  code: string;
+  title: string;
+  shortLabel: string;
+  items: string[];
+}
+
+export interface InterviewBuddyExperienceData {
+  company: string;
+  role: string;
+  employmentType: string;
+  shortSummary: string;
+  overview: string;
+  pillars: string[];
+  sections: InterviewBuddySection[];
+}
+
 export interface EvalloStage {
   id: string;
   step: string;
@@ -233,9 +250,68 @@ export const siteContent = {
   experience: {
     eyebrow: "Experience",
     headline: "Data and strategy in motion.",
+    interviewBuddy: {
+      company: "InterviewBuddy",
+      role: "Product & Growth Intern",
+      employmentType: "Internship",
+      shortSummary:
+        "Product improvement, growth strategy, data analysis, AI automation, and candidate experience optimisation.",
+      overview:
+        "My role at InterviewBuddy focuses on improving the overall product and growth ecosystem by combining product thinking, data analysis, and automation.",
+      pillars: ["Data & AI", "Growth", "Product UX", "Impact"],
+      sections: [
+        {
+          code: "A",
+          title: "Candidate Data & AI Automation",
+          shortLabel: "Candidate Data & AI",
+          items: [
+            "Understanding and organising candidate data.",
+            "Identifying gaps in existing operational processes.",
+            "Exploring AI-powered automation for repetitive tasks.",
+            "Improving candidate segmentation, personalised communication, and automated follow-ups.",
+          ],
+        },
+        {
+          code: "B",
+          title: "Candidate Acquisition & Growth",
+          shortLabel: "Acquisition & Growth",
+          items: [
+            "Understanding user segments, including fresh graduates, placement aspirants, and working professionals.",
+            "Exploring targeted marketing campaigns to improve candidate acquisition and visibility.",
+            "Improving landing-page personalisation.",
+            "Optimising the candidate journey from discovery to purchase.",
+          ],
+        },
+        {
+          code: "C",
+          title: "Product Experience & Optimisation",
+          shortLabel: "Product Optimisation",
+          items: [
+            "Analysing existing product workflows and identifying customer pain points.",
+            "Improving pricing clarity and service transparency.",
+            "Researching product problems and proposing improvements.",
+            "Creating wireframes and prototypes.",
+            "Coordinating with the development team and tracking implemented improvements through relevant metrics.",
+          ],
+        },
+        {
+          code: "D",
+          title: "Business & Product Impact",
+          shortLabel: "Business & Product Impact",
+          items: [
+            "Leveraging data, technology, and AI to improve operational efficiency.",
+            "Creating a more personalised candidate experience.",
+            "Improving user engagement and conversion opportunities.",
+            "Contributing to long-term product growth and business objectives.",
+          ],
+        },
+      ],
+    } as InterviewBuddyExperienceData,
     evallo: {
-      company: "EVALLO.ai",
-      role: "Product Strategist - EVALLO.ai",
+      company: "Evallo.ai",
+      role: "Product Strategy Intern",
+      shortSummary:
+        "Product strategy, user behaviour analytics, SQL insight extraction, and data-driven UX improvements.",
       workflowLabel: "GA4 (Understand Users) → SQL (Extract Insights) → Figma (Translate into Design)",
       summary: "GA4 · SQL · Figma Product Strategy Workflow",
       disclaimer:
